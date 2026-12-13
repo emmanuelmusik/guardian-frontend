@@ -552,7 +552,7 @@ export default function MessageThread({ profile }) {
                 )}
 
                 {menuFor === m.id && (
-                  <div style={{ ...styles.menu, [mine ? 'right' : 'left']: 0 }}>
+                  <div className="gd-pop" style={{ ...styles.menu, [mine ? 'right' : 'left']: 0 }}>
                     <div style={styles.emojiRow}>
                       {REACTION_CHOICES.map((emoji) => (
                         <button key={emoji} type="button" onClick={() => react(m.id, emoji)} style={styles.emojiButton}>{emoji}</button>
@@ -627,8 +627,8 @@ export default function MessageThread({ profile }) {
       {file && <p style={styles.filePreview}>Attaching: {file.name} <button type="button" onClick={() => setFile(null)} style={styles.clearFile}>✕</button></p>}
 
       {forwardFor && (
-        <div style={styles.modalOverlay} onClick={() => setForwardFor(null)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="gd-fade" style={styles.modalOverlay} onClick={() => setForwardFor(null)}>
+          <div className="gd-sheet" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <h3 style={styles.modalTitle}>Forward message</h3>
             {!connections ? (
               <p style={styles.dim}>Loading…</p>

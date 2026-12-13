@@ -59,6 +59,7 @@ const styles = {
     display: 'flex', alignItems: 'center', gap: 12,
     background: 'var(--gd-surface)', border: '1px solid var(--gd-line)', borderRadius: 'var(--gd-radius)',
     padding: 14, marginBottom: 10, textDecoration: 'none', color: 'var(--gd-text)',
+    boxShadow: 'var(--gd-shadow-card)',
   },
   avatar: {
     width: 44, height: 44, borderRadius: '50%', overflow: 'hidden', flexShrink: 0,

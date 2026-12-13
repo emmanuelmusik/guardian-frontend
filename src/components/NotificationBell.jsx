@@ -40,7 +40,7 @@ export default function NotificationBell() {
         {unreadCount > 0 && <span style={styles.badge}>{unreadCount > 9 ? '9+' : unreadCount}</span>}
       </button>
       {open && (
-        <div style={styles.dropdown}>
+        <div className="gd-pop" style={styles.dropdown}>
           {notifications.length > 0 && unreadCount > 0 && (
             <div style={styles.headerRow}>
               <button onClick={markAllRead} style={styles.markAllButton}>Mark all as read</button>

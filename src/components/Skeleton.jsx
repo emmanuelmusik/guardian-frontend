@@ -53,6 +53,7 @@ const styles = {
     borderRadius: 'var(--gd-radius)',
     padding: 18,
     marginBottom: 14,
+    boxShadow: 'var(--gd-shadow-card)',
   },
   row: {
     display: 'flex',
@@ -63,5 +64,6 @@ const styles = {
     borderRadius: 'var(--gd-radius)',
     padding: 14,
     marginBottom: 10,
+    boxShadow: 'var(--gd-shadow-card)',
   },
 };

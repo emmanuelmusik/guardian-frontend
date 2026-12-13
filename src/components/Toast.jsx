@@ -10,7 +10,7 @@ export default function Toast({ message, onDismiss, duration = 4000 }) {
   if (!message) return null;
 
   return (
-    <div style={styles.wrap}>
+    <div className="gd-toast" style={styles.wrap}>
       <p style={styles.text}>{message}</p>
     </div>
   );

@@ -202,6 +202,7 @@ const styles = {
     borderRadius: 'var(--gd-radius)',
     padding: 18,
     marginBottom: 14,
+    boxShadow: 'var(--gd-shadow-card)',
   },
   cardHighlighted: {
     borderColor: 'var(--gd-gold)',

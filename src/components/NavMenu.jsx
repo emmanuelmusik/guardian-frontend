@@ -33,7 +33,7 @@ export default function NavMenu({ isAdmin, onSignOut }) {
         Menu
       </button>
       {open && (
-        <div style={styles.dropdown}>
+        <div className="gd-pop" style={styles.dropdown}>
           {items.map(({ to, label, Icon }) => (
             <Link key={to} to={to} style={styles.item} onClick={() => setOpen(false)}>
               <Icon size={15} strokeWidth={2} />

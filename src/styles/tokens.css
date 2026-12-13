@@ -157,6 +157,17 @@ button:disabled { opacity: 0.55; }
 @keyframes gd-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .gd-page-enter { animation: gd-fade-in var(--gd-dur) var(--gd-ease) backwards; }
 
+/* Entrances for things that appear on demand: menus pop from their
+   corner, dialogs rise in over a fading backdrop, toasts slide down.
+   `backwards` fill so the element's own styles take over afterwards. */
+@keyframes gd-pop { from { opacity: 0; transform: translateY(-6px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes gd-sheet-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes gd-toast-in { from { opacity: 0; transform: translate(-50%, -14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.gd-pop { animation: gd-pop 190ms var(--gd-ease) backwards; transform-origin: top right; }
+.gd-fade { animation: gd-fade-in 200ms var(--gd-ease) backwards; }
+.gd-sheet { animation: gd-sheet-in 280ms var(--gd-ease) backwards; }
+.gd-toast { animation: gd-toast-in 320ms var(--gd-ease) backwards; }
+
 /* Loading placeholders (see components/Skeleton.jsx): a soft block with a
    light sweep moving across it. */
 .gd-skeleton {
