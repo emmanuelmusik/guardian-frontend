@@ -53,9 +53,13 @@ const styles = {
     alignItems: 'flex-start',
     padding: '20px 24px',
     paddingTop: 'calc(20px + env(safe-area-inset-top, 0px))',
-    background: 'var(--gd-void)',
+    // Translucent + blurred so content softly passes underneath as you
+    // scroll, instead of a hard solid slab.
+    background: 'var(--gd-glass-void)',
+    backdropFilter: 'blur(14px) saturate(1.4)',
+    WebkitBackdropFilter: 'blur(14px) saturate(1.4)',
     borderBottom: '1px solid var(--gd-line)',
-    transition: 'transform 200ms ease',
+    transition: 'transform 320ms var(--gd-ease)',
     maxWidth: 640,
     margin: '0 auto',
     boxSizing: 'border-box',
