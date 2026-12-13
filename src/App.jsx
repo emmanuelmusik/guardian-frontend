@@ -53,51 +53,54 @@ function AppRoutes({ session, profile, setProfile, guest, onStartGuest, onLeaveG
 
   return (
     <>
-      <Routes>
-        <Route path="/login" element={(session || guest) ? <Navigate to="/" /> : <Login onGuest={onStartGuest} />} />
-        <Route
-          path="/onboarding"
-          element={
-            !session ? <Navigate to="/login" /> : (profile?.onboarded && profile?.username) ? <Navigate to="/" /> : <Onboarding profile={profile} onComplete={setProfile} />
-          }
-        />
-        <Route path="/" element={
-          session
-            ? <Protected session={session} profile={profile}><Journal session={session} profile={profile} /></Protected>
-            : guest
-              ? <GuestJournal onSignIn={onLeaveGuest} />
-              : <Navigate to="/login" />
-        } />
-        <Route path="/admin/materials" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><AdminMaterials profile={profile} /></Protected>} />
-        <Route path="/settings" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Settings profile={profile} onUpdate={setProfile} /></Protected>} />
-        <Route path="/communities" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Communities profile={profile} /></Protected>} />
-        <Route path="/communities/:id" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><CommunityDetail profile={profile} /></Protected>} />
-        <Route path="/communities/:id/call" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><CommunityCall /></Protected>} />
-        <Route path="/mentorship" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Mentorship profile={profile} /></Protected>} />
-        <Route path="/mentor-inbox" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><MentorInbox profile={profile} /></Protected>} />
-        <Route path="/peer-inbox" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><PeerInbox profile={profile} /></Protected>} />
-        <Route path="/bible" element={
-          session
-            ? <Protected session={session} profile={profile}><Bible profile={profile} /></Protected>
-            : guest
-              ? <Bible profile={null} />
-              : <Navigate to="/login" />
-        } />
-        <Route path="/materials" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Materials profile={profile} /></Protected>} />
-        <Route path="/find-people" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><FindPeople profile={profile} /></Protected>} />
-        <Route path="/faq" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><FAQ profile={profile} /></Protected>} />
-        <Route path="/profile/:id" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Profile profile={profile} /></Protected>} />
-        <Route path="/messages" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Messages profile={profile} /></Protected>} />
-        <Route path="/messages/:userId" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><MessageThread profile={profile} /></Protected>} />
-        <Route path="/messages-starred" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><StarredMessages profile={profile} /></Protected>} />
-        <Route path="/shared-with-you" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><SharedWithYou profile={profile} /></Protected>} />
-        <Route path="/materials/pdf/:id" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><PdfViewer profile={profile} /></Protected>} />
-        <Route path="/privacy" element={<PrivacyPolicy />} />
-        <Route path="/terms" element={<TermsOfService />} />
-        <Route path="/support" element={<Support />} />
-        <Route path="/delete-account" element={<DeleteAccountInfo />} />
-        <Route path="/public" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><PublicFeed profile={profile} /></Protected>} />
-      </Routes>
+      {/* Keyed on the path so each screen mounts fresh and fades in. */}
+      <div key={location.pathname} className="gd-page-enter">
+        <Routes>
+          <Route path="/login" element={(session || guest) ? <Navigate to="/" /> : <Login onGuest={onStartGuest} />} />
+          <Route
+            path="/onboarding"
+            element={
+              !session ? <Navigate to="/login" /> : (profile?.onboarded && profile?.username) ? <Navigate to="/" /> : <Onboarding profile={profile} onComplete={setProfile} />
+            }
+          />
+          <Route path="/" element={
+            session
+              ? <Protected session={session} profile={profile}><Journal session={session} profile={profile} /></Protected>
+              : guest
+                ? <GuestJournal onSignIn={onLeaveGuest} />
+                : <Navigate to="/login" />
+          } />
+          <Route path="/admin/materials" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><AdminMaterials profile={profile} /></Protected>} />
+          <Route path="/settings" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Settings profile={profile} onUpdate={setProfile} /></Protected>} />
+          <Route path="/communities" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Communities profile={profile} /></Protected>} />
+          <Route path="/communities/:id" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><CommunityDetail profile={profile} /></Protected>} />
+          <Route path="/communities/:id/call" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><CommunityCall /></Protected>} />
+          <Route path="/mentorship" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Mentorship profile={profile} /></Protected>} />
+          <Route path="/mentor-inbox" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><MentorInbox profile={profile} /></Protected>} />
+          <Route path="/peer-inbox" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><PeerInbox profile={profile} /></Protected>} />
+          <Route path="/bible" element={
+            session
+              ? <Protected session={session} profile={profile}><Bible profile={profile} /></Protected>
+              : guest
+                ? <Bible profile={null} />
+                : <Navigate to="/login" />
+          } />
+          <Route path="/materials" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Materials profile={profile} /></Protected>} />
+          <Route path="/find-people" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><FindPeople profile={profile} /></Protected>} />
+          <Route path="/faq" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><FAQ profile={profile} /></Protected>} />
+          <Route path="/profile/:id" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Profile profile={profile} /></Protected>} />
+          <Route path="/messages" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><Messages profile={profile} /></Protected>} />
+          <Route path="/messages/:userId" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><MessageThread profile={profile} /></Protected>} />
+          <Route path="/messages-starred" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><StarredMessages profile={profile} /></Protected>} />
+          <Route path="/shared-with-you" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><SharedWithYou profile={profile} /></Protected>} />
+          <Route path="/materials/pdf/:id" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><PdfViewer profile={profile} /></Protected>} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsOfService />} />
+          <Route path="/support" element={<Support />} />
+          <Route path="/delete-account" element={<DeleteAccountInfo />} />
+          <Route path="/public" element={<Protected session={session} profile={profile} guest={guest} onLeaveGuest={onLeaveGuest}><PublicFeed profile={profile} /></Protected>} />
+        </Routes>
+      </div>
       <FloatingCall />
       {!inCall && <MiniMusicPlayer />}
       {showBottomNav && <BottomNav profile={profile} guest={!session && guest} onSignIn={onLeaveGuest} />}
