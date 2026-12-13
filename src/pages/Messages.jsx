@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../api';
 import PageHeader from '../components/PageHeader.jsx';
+import SkeletonList from '../components/Skeleton.jsx';
 import { nameFor } from '../utils/formatUser';
 
 export default function Messages({ profile }) {
@@ -23,7 +24,7 @@ export default function Messages({ profile }) {
       <hr className="gd-horizon" style={{ margin: '24px 0 32px' }} />
 
       {error && <p style={styles.errorText}>{error}</p>}
-      {loading && <p style={styles.dim}>Gathering…</p>}
+      {loading && <SkeletonList variant="row" count={4} />}
       {!loading && conversations.length === 0 && (
         <p style={styles.dim}>
           No conversations yet. Once you're connected with a mentor or fellow aspirant, you can message them here.

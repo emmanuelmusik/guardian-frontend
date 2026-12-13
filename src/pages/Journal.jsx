@@ -4,6 +4,7 @@ import { apiFetch, apiDownloadFile } from '../api';
 import NewEntryForm from '../components/NewEntryForm.jsx';
 import EntryCard from '../components/EntryCard.jsx';
 import PageHeader from '../components/PageHeader.jsx';
+import SkeletonList from '../components/Skeleton.jsx';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
@@ -154,7 +155,7 @@ export default function Journal({ session, profile }) {
         ))}
       </div>
 
-      {loading && <p style={styles.dim}>Gathering your entries…</p>}
+      {loading && entries.length === 0 && <SkeletonList count={3} />}
       {error && <p style={styles.errorText}>{error}</p>}
       {!loading && entries.length === 0 && (
         <p style={styles.dim}>Nothing recorded yet. What did you carry from last night?</p>

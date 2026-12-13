@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../api';
 import PageHeader from '../components/PageHeader.jsx';
+import SkeletonList from '../components/Skeleton.jsx';
 import { nameFor } from '../utils/formatUser';
 
 export default function Communities({ profile }) {
@@ -127,7 +128,7 @@ export default function Communities({ profile }) {
       )}
 
       <h3 style={styles.sectionTitle}>Your communities</h3>
-      {loading && <p style={styles.dim}>Gathering…</p>}
+      {loading && joinedCommunities.length === 0 && <SkeletonList variant="row" count={2} />}
       {!loading && joinedCommunities.length === 0 && (
         <p style={styles.dim}>You haven't joined a community yet.</p>
       )}
