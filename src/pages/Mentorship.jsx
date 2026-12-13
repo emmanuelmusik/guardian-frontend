@@ -171,7 +171,7 @@ export default function Mentorship({ profile }) {
 }
 
 const styles = {
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 80px' },
   sectionTitle: {
     fontFamily: 'var(--gd-font-mono)', fontSize: 12, letterSpacing: '0.08em',
     textTransform: 'uppercase', color: 'var(--gd-text-dim)', margin: '32px 0 14px',

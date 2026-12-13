@@ -171,7 +171,7 @@ export default function Materials({ profile }) {
 }
 
 const styles = {
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 140px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 140px' },
   tabRow: { display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 },
   tab: {
     display: 'flex', alignItems: 'center', gap: 6,

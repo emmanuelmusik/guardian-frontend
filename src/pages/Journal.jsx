@@ -184,7 +184,7 @@ const styles = {
   page: {
     maxWidth: 640,
     margin: '0 auto',
-    padding: '48px 24px 80px',
+    padding: '20px 24px 80px',
   },
   scripture: {
     width: '100%',

@@ -108,7 +108,7 @@ export default function FindPeople({ profile }) {
 }
 
 const styles = {
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 80px' },
   input: {
     width: '100%',
     boxSizing: 'border-box',

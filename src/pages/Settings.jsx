@@ -326,7 +326,7 @@ export default function Settings({ profile, onUpdate }) {
 }
 
 const styles = {
-  page: { maxWidth: 560, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 560, margin: '0 auto', padding: '20px 24px 80px' },
   card: {
     background: 'var(--gd-surface)',
     border: '1px solid var(--gd-line)',

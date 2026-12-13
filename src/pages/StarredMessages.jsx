@@ -66,7 +66,7 @@ export default function StarredMessages({ profile }) {
 }
 
 const styles = {
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 100px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 100px' },
   back: { display: 'inline-block', color: 'var(--gd-text-dim)', fontSize: 13, textDecoration: 'none', marginBottom: 20 },
   dim: { color: 'var(--gd-text-dim)', fontSize: 14 },
   errorText: { color: 'var(--gd-error)', fontSize: 14, marginBottom: 12 },

@@ -160,7 +160,7 @@ export default function AdminMaterials({ profile }) {
 }
 
 const styles = {
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 80px' },
   back: { display: 'inline-block', color: 'var(--gd-text-dim)', fontSize: 13, textDecoration: 'none', marginBottom: 24 },
   eyebrow: {
     fontFamily: 'var(--gd-font-mono)', fontSize: 12, letterSpacing: '0.12em',

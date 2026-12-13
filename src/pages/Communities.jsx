@@ -178,7 +178,7 @@ export default function Communities({ profile }) {
 }
 
 const styles = {
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 80px' },
   back: {
     display: 'inline-block',
     color: 'var(--gd-text-dim)',

@@ -379,7 +379,7 @@ const styles = {
     fontFamily: 'var(--gd-font-body)',
   },
   modalHint: { fontSize: 12, color: 'var(--gd-text-dim)', margin: '0 0 14px' },
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 80px' },
   pickerRow: { display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 24 },
   select: {
     background: 'var(--gd-surface)', color: 'var(--gd-text)', border: '1px solid var(--gd-line)',

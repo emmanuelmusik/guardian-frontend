@@ -128,7 +128,7 @@ export default function SharedWithYou({ profile }) {
 }
 
 const styles = {
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 80px' },
   back: {
     display: 'inline-block', background: 'transparent', border: 'none', color: 'var(--gd-text-dim)',
     fontSize: 13, cursor: 'pointer', padding: 0, marginBottom: 20, fontFamily: 'var(--gd-font-body)',

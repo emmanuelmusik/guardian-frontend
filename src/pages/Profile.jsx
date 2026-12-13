@@ -187,7 +187,7 @@ export default function Profile({ profile: myProfile }) {
 }
 
 const styles = {
-  page: { maxWidth: 480, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 480, margin: '0 auto', padding: '20px 24px 80px' },
   card: {
     background: 'var(--gd-surface)', border: '1px solid var(--gd-line)',
     borderRadius: 'var(--gd-radius)', padding: 32, textAlign: 'center',

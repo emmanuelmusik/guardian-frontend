@@ -78,7 +78,7 @@ export default function FAQ({ profile }) {
 }
 
 const styles = {
-  page: { maxWidth: 640, margin: '0 auto', padding: '48px 24px 80px' },
+  page: { maxWidth: 640, margin: '0 auto', padding: '20px 24px 80px' },
   card: {
     background: 'var(--gd-surface)', border: '1px solid var(--gd-line)',
     borderRadius: 'var(--gd-radius)', padding: 20, marginBottom: 14,
